@@ -6,12 +6,12 @@ afterEach(() => jest.restoreAllMocks());
 
 describe('<Jukebox />', () => {
   it('loads the song on click and plays or pauses it through the controls', () => {
-    const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
-    const pause = jest.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
-
     render(<Jukebox />);
 
-    const audio = screen.getByLabelText('Jukebox audio');
+    const audio = screen.getByLabelText('Jukebox audio') as HTMLAudioElement;
+    const play = jest.spyOn(audio, 'play').mockResolvedValue(undefined);
+    const pause = jest.spyOn(audio, 'pause').mockImplementation(() => {});
+
     expect(audio).not.toHaveAttribute('src');
 
     fireEvent.click(screen.getByRole('button', { name: 'Play the audio' }));
